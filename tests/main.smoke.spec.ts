@@ -1,6 +1,10 @@
 import { expect, test } from "@playwright/test";
+import { DocsPage } from "../src/page-objects/DocsPage";
+import { HomePage } from "../src/page-objects/HomePage";
+import { LoginPage } from "../src/page-objects/LoginPage";
+import { RegistrationPage } from "../src/page-objects/RegistrationPage";
+import { SwaggerPage } from "../src/page-objects/SwaggerPage";
 
-const WELCOME_TO_ROLNOPOL = "Welcome to Rolnopol";
 const USER_LOGIN_SUBTITLE = "User Login & Account Access";
 const CREATE_USER_ACCOUNT = "Create Your User Account";
 const API_EXPLORER = "API Explorer";
@@ -11,15 +15,13 @@ test(
   { tag: ["@smoke", "@public"] },
   async ({ page }) => {
     // Arrange
-    const heading = page.getByRole("heading", {
-      name: WELCOME_TO_ROLNOPOL,
-    });
+    const homePage = new HomePage(page);
 
     // Act
-    await page.goto("/");
+    await homePage.goto();
 
     // Assert
-    await expect(heading).toHaveText(WELCOME_TO_ROLNOPOL);
+    await expect(homePage.heading).toHaveText("Welcome to Rolnopol");
   },
 );
 
@@ -28,14 +30,14 @@ test(
   { tag: ["@smoke", "@auth"] },
   async ({ page }) => {
     // Arrange
-    const subtitle = page.getByTestId("login-subtitle");
+    const loginPage = new LoginPage(page);
 
     // Act
-    const response = await page.goto("/login.html");
+    const response = await loginPage.goto();
 
     // Assert
     expect(response?.status()).toBe(200);
-    await expect(subtitle).toHaveText(USER_LOGIN_SUBTITLE);
+    await expect(loginPage.subtitle).toHaveText(USER_LOGIN_SUBTITLE);
   },
 );
 
@@ -44,14 +46,14 @@ test(
   { tag: ["@smoke", "@auth"] },
   async ({ page }) => {
     // Arrange
-    const subtitle = page.getByTestId("register-subtitle");
+    const registrationPage = new RegistrationPage(page);
 
     // Act
-    const response = await page.goto("/register.html");
+    const response = await registrationPage.goto();
 
     // Assert
     expect(response?.status()).toBe(200);
-    await expect(subtitle).toHaveText(CREATE_USER_ACCOUNT);
+    await expect(registrationPage.subtitle).toHaveText(CREATE_USER_ACCOUNT);
   },
 );
 
@@ -60,16 +62,14 @@ test(
   { tag: ["@smoke", "@public"] },
   async ({ page }) => {
     // Arrange
-    const apiExplorerLink = page.getByTestId("nav-api-explorer");
+    const swaggerPage = new SwaggerPage(page);
 
     // Act
-    const response = await page.goto("/swagger.html", {
-      waitUntil: "domcontentloaded",
-    });
+    const response = await swaggerPage.goto();
 
     // Assert
     expect(response?.status()).toBe(200);
-    await expect(apiExplorerLink).toHaveText(API_EXPLORER);
+    await expect(swaggerPage.apiExplorerLink).toHaveText(API_EXPLORER);
   },
 );
 
@@ -78,13 +78,13 @@ test(
   { tag: ["@smoke", "@public"] },
   async ({ page }) => {
     // Arrange
-    const docsHeader = page.getByTestId("docs-header");
+    const docsPage = new DocsPage(page);
 
     // Act
-    const response = await page.goto("/docs.html");
+    const response = await docsPage.goto();
 
     // Assert
     expect(response?.status()).toBe(200);
-    await expect(docsHeader).toContainText(SYSTEM_GUIDE_API_REFERENCE);
+    await expect(docsPage.header).toContainText(SYSTEM_GUIDE_API_REFERENCE);
   },
 );
