@@ -8,5 +8,13 @@
   "cSpell.userWords": ["Rolnopol"],
   "chat.tools.terminal.autoApprove": {
     "git commit": false
+  },
+  "copilot.advanced": {
+    "debug.overrideMcpServers": {
+      "playwright": {
+        "command": "npx",
+        "args": ["playwright", "install"]
+      }
+    }
   }
 }

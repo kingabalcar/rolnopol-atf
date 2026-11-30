@@ -10,10 +10,16 @@ test(
   "displays the Rolnopol homepage",
   { tag: ["@smoke", "@public"] },
   async ({ page }) => {
+    // Arrange
+    const heading = page.getByRole("heading", {
+      name: WELCOME_TO_ROLNOPOL,
+    });
+
+    // Act
     await page.goto("/");
-    await expect(
-      page.getByRole("heading", { name: WELCOME_TO_ROLNOPOL }),
-    ).toHaveText(WELCOME_TO_ROLNOPOL);
+
+    // Assert
+    await expect(heading).toHaveText(WELCOME_TO_ROLNOPOL);
   },
 );
 
@@ -21,11 +27,15 @@ test(
   "displays the login page",
   { tag: ["@smoke", "@auth"] },
   async ({ page }) => {
+    // Arrange
+    const subtitle = page.getByTestId("login-subtitle");
+
+    // Act
     const response = await page.goto("/login.html");
+
+    // Assert
     expect(response?.status()).toBe(200);
-    await expect(page.getByTestId("login-subtitle")).toHaveText(
-      USER_LOGIN_SUBTITLE,
-    );
+    await expect(subtitle).toHaveText(USER_LOGIN_SUBTITLE);
   },
 );
 
@@ -33,11 +43,15 @@ test(
   "displays the registration page",
   { tag: ["@smoke", "@auth"] },
   async ({ page }) => {
+    // Arrange
+    const subtitle = page.getByTestId("register-subtitle");
+
+    // Act
     const response = await page.goto("/register.html");
+
+    // Assert
     expect(response?.status()).toBe(200);
-    await expect(page.getByTestId("register-subtitle")).toHaveText(
-      CREATE_USER_ACCOUNT,
-    );
+    await expect(subtitle).toHaveText(CREATE_USER_ACCOUNT);
   },
 );
 
@@ -45,11 +59,17 @@ test(
   "displays the Swagger API explorer link",
   { tag: ["@smoke", "@public"] },
   async ({ page }) => {
+    // Arrange
+    const apiExplorerLink = page.getByTestId("nav-api-explorer");
+
+    // Act
     const response = await page.goto("/swagger.html", {
       waitUntil: "domcontentloaded",
     });
+
+    // Assert
     expect(response?.status()).toBe(200);
-    await expect(page.getByTestId("nav-api-explorer")).toHaveText(API_EXPLORER);
+    await expect(apiExplorerLink).toHaveText(API_EXPLORER);
   },
 );
 
@@ -57,10 +77,14 @@ test(
   "displays the documentation page",
   { tag: ["@smoke", "@public"] },
   async ({ page }) => {
+    // Arrange
+    const docsHeader = page.getByTestId("docs-header");
+
+    // Act
     const response = await page.goto("/docs.html");
+
+    // Assert
     expect(response?.status()).toBe(200);
-    await expect(page.getByTestId("docs-header")).toContainText(
-      SYSTEM_GUIDE_API_REFERENCE,
-    );
+    await expect(docsHeader).toContainText(SYSTEM_GUIDE_API_REFERENCE);
   },
 );

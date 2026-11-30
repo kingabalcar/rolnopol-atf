@@ -1,3 +1,15 @@
+# Branch Naming
+
+Use structured branch names following this format:
+
+```text
+<type>/<description>
+```
+
+- Choose a clear type: `feature`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, or `chore`.
+- Keep the description concise, in lowercase, using hyphens to separate words, for example `feature/page-objects`, `fix/auth-timeout`, `refactor/api-layer`.
+- Keep each branch focused on a single logical change.
+
 # Commit Messages
 
 Use the [Conventional Commits](https://www.conventionalcommits.org/) format for every commit:
@@ -22,9 +34,15 @@ Whenever preparing a commit, state the proposed commit message and clearly say w
 # Test Tag Guidelines
 
 - This project uses the Playwright Test framework (`@playwright/test`).
+- Every new Playwright test must have at least one tag that matches its behavior. Add the tag to the test or its `test.describe` block.
 - When creating tests, review [`playwright.config.ts`](../playwright.config.ts) and follow its test directory, timeout, reporter, browser project, and other test settings.
 - When creating or updating tests, use the tags defined in [`TEST_PLAN.md`](../TEST_PLAN.md) and apply tags that match the behavior being tested.
 - Keep `TEST_PLAN.md` in sync with the test suite: update its scenarios and tag assignments whenever tests or supported test tags change. Do not introduce a new tag without documenting it there.
+- Run tagged tests with `npx playwright test --grep @tag-name` (for example, `npx playwright test --grep @registration`).
+
+# Test Structure Guidelines
+
+- Structure each test using `// Arrange`, `// Act`, and `// Assert` sections, in that order. Keep setup and preconditions in Arrange, the behavior under test in Act, and outcome checks in Assert.
 
 # Test Locator Guidelines
 
