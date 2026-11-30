@@ -40,11 +40,6 @@ Whenever preparing a commit, state the proposed commit message and clearly say w
 - Keep `TEST_PLAN.md` in sync with the test suite: update its scenarios and tag assignments whenever tests or supported test tags change. Do not introduce a new tag without documenting it there.
 - Run tagged tests with `npx playwright test --grep @tag-name` (for example, `npx playwright test --grep @registration`).
 
-# Test Structure Guidelines
+# Coding Standards
 
-- Structure each test using `// Arrange`, `// Act`, and `// Assert` sections, in that order. Keep setup and preconditions in Arrange, the behavior under test in Act, and outcome checks in Assert.
-
-# Test Locator Guidelines
-
-- Prefer stable `data-testid` attributes and Playwright's `getByTestId()` locator when selecting elements in tests.
-- Reuse existing test IDs; when a needed element has no test ID, add a descriptive `data-testid` rather than relying on brittle CSS or DOM-structure selectors.
+- Follow [`CODING_STANDARDS.md`](../CODING_STANDARDS.md) for Page Object and test-structure guidance.
