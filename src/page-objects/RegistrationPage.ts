@@ -1,7 +1,6 @@
 import { type Locator, type Page } from "@playwright/test";
 import { BasePage } from "./BasePage";
-
-const REGISTRATION_PAGE_URL = "/register.html";
+import { PAGE_URLS } from "./pageUrls";
 
 export class RegistrationPage extends BasePage {
   readonly subtitle: Locator;
@@ -11,7 +10,7 @@ export class RegistrationPage extends BasePage {
   readonly alert: Locator;
 
   constructor(page: Page) {
-    super(page, REGISTRATION_PAGE_URL);
+    super(page, PAGE_URLS.registration);
     this.subtitle = page.getByTestId("register-subtitle");
     this.emailInput = page.getByTestId("email-input");
     this.passwordInput = page.getByTestId("password-input");
@@ -41,7 +40,7 @@ export class RegistrationPage extends BasePage {
   }
 
   async waitForLoginRedirect(): Promise<void> {
-    await this.page.waitForURL(/login\.html/);
+    await this.page.waitForURL((url) => url.pathname === PAGE_URLS.login);
   }
 
   async register(email: string, password: string): Promise<void> {

@@ -1,7 +1,6 @@
 import { type Locator, type Page } from "@playwright/test";
 import { BasePage } from "./BasePage";
-
-const LOGIN_PAGE_URL = "/login.html";
+import { PAGE_URLS } from "./pageUrls";
 
 export class LoginPage extends BasePage {
   readonly subtitle: Locator;
@@ -10,7 +9,7 @@ export class LoginPage extends BasePage {
   readonly submitButton: Locator;
 
   constructor(page: Page) {
-    super(page, LOGIN_PAGE_URL);
+    super(page, PAGE_URLS.login);
     this.subtitle = page.getByTestId("login-subtitle");
     this.emailInput = page.getByTestId("email-input");
     this.passwordInput = page.getByTestId("password-input");
