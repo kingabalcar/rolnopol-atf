@@ -1,6 +1,6 @@
 import { type Locator, type Page } from "@playwright/test";
 import { BasePage } from "./BasePage";
-import { PAGE_URLS } from "./pageUrls";
+import { PAGE_URLS } from "../constant/pageUrls";
 
 export class SwaggerPage extends BasePage {
   readonly apiExplorerLink: Locator;
