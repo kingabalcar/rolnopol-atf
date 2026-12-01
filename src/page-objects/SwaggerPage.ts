@@ -1,17 +1,15 @@
 import { type Locator, type Page } from "@playwright/test";
+import { BasePage } from "./BasePage";
 
 const SWAGGER_PAGE_URL = "/swagger.html";
 
-export class SwaggerPage {
+export class SwaggerPage extends BasePage {
   readonly apiExplorerLink: Locator;
 
-  constructor(private readonly page: Page) {
-    this.apiExplorerLink = page.getByTestId("nav-api-explorer");
-  }
-
-  async goto() {
-    return this.page.goto(SWAGGER_PAGE_URL, {
+  constructor(page: Page) {
+    super(page, SWAGGER_PAGE_URL, {
       waitUntil: "domcontentloaded",
     });
+    this.apiExplorerLink = page.getByTestId("nav-api-explorer");
   }
 }

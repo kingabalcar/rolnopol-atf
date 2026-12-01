@@ -1,18 +1,16 @@
 import { type Locator, type Page } from "@playwright/test";
+import { BasePage } from "./BasePage";
 
 const HOME_PAGE_URL = "/";
 const WELCOME_TO_ROLNOPOL = "Welcome to Rolnopol";
 
-export class HomePage {
+export class HomePage extends BasePage {
   readonly heading: Locator;
 
-  constructor(private readonly page: Page) {
+  constructor(page: Page) {
+    super(page, HOME_PAGE_URL);
     this.heading = page.getByRole("heading", {
       name: WELCOME_TO_ROLNOPOL,
     });
-  }
-
-  async goto() {
-    return this.page.goto(HOME_PAGE_URL);
   }
 }

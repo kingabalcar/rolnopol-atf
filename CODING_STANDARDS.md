@@ -3,6 +3,7 @@
 ## Page Objects
 
 - Give each Page Object responsibility for one page or reusable page component.
+- Declare base classes intended only for inheritance as `abstract`.
 - Keep locators and UI interactions in Page Objects. Use clear, purpose-based locator names and prefer stable `data-testid` selectors.
 - Reuse existing test IDs. If an element has no test ID, add a descriptive `data-testid` rather than relying on brittle CSS or DOM-structure selectors.
 - Keep methods focused on navigation and user interactions. Compose common interactions into reusable flows when useful.

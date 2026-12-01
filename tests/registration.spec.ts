@@ -48,9 +48,7 @@ test.describe("User Registration", { tag: ["@auth", "@registration"] }, () => {
     await registrationPage.fillCredentials("not-an-email", PASSWORD);
 
     // Assert
-    const isValid = await registrationPage.emailInput.evaluate(
-      (element: HTMLInputElement) => element.validity.valid,
-    );
+    const isValid = await registrationPage.isEmailValid();
 
     expect(isValid).toBe(false);
   });
@@ -64,9 +62,7 @@ test.describe("User Registration", { tag: ["@auth", "@registration"] }, () => {
     await registrationPage.fillCredentials(generateUniqueEmail(), "12");
 
     // Assert
-    const isValid = await registrationPage.passwordInput.evaluate(
-      (element: HTMLInputElement) => element.validity.valid,
-    );
+    const isValid = await registrationPage.isPasswordValid();
 
     expect(isValid).toBe(false);
   });
@@ -76,7 +72,7 @@ test.describe("User Registration", { tag: ["@auth", "@registration"] }, () => {
     const registrationPage = new RegistrationPage(page);
     const email = generateUniqueEmail();
     await registrationPage.register(email, PASSWORD);
-    await page.waitForURL(/login\.html/);
+    await registrationPage.waitForLoginRedirect();
 
     // Act
     await registrationPage.register(email, PASSWORD);
@@ -93,7 +89,7 @@ test.describe("User Registration", { tag: ["@auth", "@registration"] }, () => {
     const loginPage = new LoginPage(page);
     const email = generateUniqueEmail();
     await registrationPage.register(email, PASSWORD);
-    await page.waitForURL(/login\.html/);
+    await registrationPage.waitForLoginRedirect();
 
     // Act
     await loginPage.fillCredentials(email, PASSWORD);

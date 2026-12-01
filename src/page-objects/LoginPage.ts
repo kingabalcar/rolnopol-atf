@@ -1,22 +1,20 @@
 import { type Locator, type Page } from "@playwright/test";
+import { BasePage } from "./BasePage";
 
 const LOGIN_PAGE_URL = "/login.html";
 
-export class LoginPage {
+export class LoginPage extends BasePage {
   readonly subtitle: Locator;
   readonly emailInput: Locator;
   readonly passwordInput: Locator;
   readonly submitButton: Locator;
 
-  constructor(private readonly page: Page) {
+  constructor(page: Page) {
+    super(page, LOGIN_PAGE_URL);
     this.subtitle = page.getByTestId("login-subtitle");
     this.emailInput = page.getByTestId("email-input");
     this.passwordInput = page.getByTestId("password-input");
     this.submitButton = page.getByTestId("login-submit-btn");
-  }
-
-  async goto() {
-    return this.page.goto(LOGIN_PAGE_URL);
   }
 
   async fillCredentials(email: string, password: string): Promise<void> {
