@@ -31,6 +31,14 @@ Never create a git commit without asking me first and receiving explicit approva
 When the changes are prepared, present the proposed commit message and ask whether I approve creating the commit. Do not run `git commit` until I explicitly approve.
 Whenever preparing a commit, state the proposed commit message and clearly say whether the commit was created or is only prepared.
 
+# Pull Request Guidelines
+
+- Use the Conventional Commits format for pull request titles: `<type>[optional scope][!]: <description>`.
+- Keep the title concise, specific, and in the imperative mood; omit the trailing period.
+- Keep the description short, factual, and to the point. Summarize the main changes in general terms rather than listing implementation details.
+- Mention relevant tests or validation when useful, and do not claim checks that were not run.
+- Keep each pull request focused on a single logical change.
+
 # Test Tag Guidelines
 
 - This project uses the Playwright Test framework (`@playwright/test`).
