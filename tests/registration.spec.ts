@@ -67,6 +67,24 @@ test.describe("User Registration", { tag: ["@auth", "@registration"] }, () => {
     expect(isValid).toBe(false);
   });
 
+  test("should reject registration with missing password", async ({ page }) => {
+    // Arrange
+    const registrationPage = new RegistrationPage(page);
+
+    // Act
+    await registrationPage.goto({ waitUntil: "domcontentloaded" });
+    await registrationPage.fillCredentials(generateUniqueEmail(), "");
+    await registrationPage.submit();
+
+    // Assert
+    const isValid = await registrationPage.isPasswordValid();
+
+    expect(isValid).toBe(false);
+    await expect(page).toHaveURL(/register\.html/);
+    await expect(registrationPage.alert).toHaveText("Password is required");
+    await expect(registrationPage.alert).toBeVisible();
+  });
+
   test("should reject duplicate email registration", async ({ page }) => {
     // Arrange
     const registrationPage = new RegistrationPage(page);
