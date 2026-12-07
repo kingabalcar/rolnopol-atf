@@ -1,1 +1,38 @@
-# rolnopol-atf
+# Rolnopol Application Test Framework
+
+This repository contains automated end-to-end tests for the Rolnopol
+application, written with Playwright.
+
+## Requirements
+
+- Node.js and npm
+- The Rolnopol application running and available at
+  `http://localhost:3000`
+
+## Install and run tests
+
+Install the project dependencies and the Firefox browser used by the
+Playwright configuration:
+
+```bash
+npm install
+npx playwright install firefox
+```
+
+With the application running at `http://localhost:3000`, run the tests with:
+
+```bash
+npm test
+```
+
+## Current test coverage
+
+The automated tests currently check basic content on the homepage, login,
+registration, documentation, and Swagger pages. They also cover registration
+with valid and invalid data, duplicate registration, and logging in after
+registration. This is only part of the planned coverage; for example, farm
+management, role-based access, and marketplace scenarios are not yet
+automated.
+
+See [TEST_PLAN.md](TEST_PLAN.md) for the full test plan and the status of
+scenarios not yet automated.
