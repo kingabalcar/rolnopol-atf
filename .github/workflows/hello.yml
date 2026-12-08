@@ -1,0 +1,15 @@
+name: Hello
+
+on:
+  push:
+    branches:
+      - ci/github-actions-script
+
+permissions: {}
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print greeting
+        run: echo "Hello from CI"
