@@ -1,9 +1,8 @@
 name: Playwright tests
 
 on:
-  push:
-    branches:
-      - ci/github-actions-script
+  pull_request:
+    types: [opened]
 
 permissions:
   contents: read

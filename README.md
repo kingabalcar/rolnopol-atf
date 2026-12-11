@@ -27,9 +27,9 @@ npm test
 
 ## GitHub Actions
 
-Pushes to the `ci/github-actions-script` branch run the full test suite in
-GitHub Actions. The workflow starts `jaktestowac/rolnopol:latest` on port 3000
-and runs the tests using Firefox.
+Opening a pull request targeting any branch runs the full test suite in GitHub
+Actions. The workflow starts `jaktestowac/rolnopol:latest` on port 3000 and
+runs the tests using Firefox.
 
 ## Current test coverage
 
