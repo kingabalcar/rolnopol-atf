@@ -25,6 +25,12 @@ With the application running at `http://localhost:3000`, run the tests with:
 npm test
 ```
 
+## GitHub Actions
+
+Opening a pull request targeting any branch runs the full test suite in GitHub
+Actions. The workflow starts `jaktestowac/rolnopol:latest` on port 3000 and
+runs the tests using Firefox.
+
 ## Current test coverage
 
 The automated tests currently check basic content on the homepage, login,
