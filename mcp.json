@@ -2,7 +2,11 @@
   "mcpServers": {
     "playwright": {
       "command": "npx",
-      "args": ["playwright", "install-deps"],
+      "args": [
+        "-y",
+        "@playwright/mcp@latest"
+        // ,"--headless"
+      ],
       "disabled": false,
       "alwaysAllow": []
     }
