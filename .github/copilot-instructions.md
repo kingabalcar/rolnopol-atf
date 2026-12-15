@@ -34,6 +34,7 @@ Whenever preparing a commit, state the proposed commit message and clearly say w
 # Pull Request Guidelines
 
 - Use the Conventional Commits format for pull request titles: `<type>[optional scope][!]: <description>`.
+- Write all pull request descriptions in English, regardless of the conversation language.
 - Keep the title concise, specific, and in the imperative mood; omit the trailing period.
 - Keep the description short, factual, and to the point. Summarize the main changes in general terms rather than listing implementation details.
 - Mention relevant tests or validation when useful, and do not claim checks that were not run.
