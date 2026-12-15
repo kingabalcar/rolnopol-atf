@@ -5,10 +5,15 @@
       "args": [
         "-y",
         "@playwright/mcp@latest"
-        // ,"--headless"
       ],
       "disabled": false,
       "alwaysAllow": []
+    }
+  },
+  "servers": {
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/"
     }
   }
 }
