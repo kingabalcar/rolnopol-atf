@@ -35,10 +35,10 @@ full test suite in GitHub Actions. The workflow starts
 
 The automated tests currently check basic content on the homepage, login,
 registration, documentation, and Swagger pages. They also cover registration
-with valid and invalid data, duplicate registration, and logging in after
-registration. This is only part of the planned coverage; for example, farm
-management, role-based access, and marketplace scenarios are not yet
-automated.
+with valid and invalid data, duplicate registration, logging in after
+registration, and the demo user's profile and logout flow. This is only part of
+the planned coverage; for example, farm management, role-based access, and
+marketplace scenarios are not yet automated.
 
 See [TEST_PLAN.md](TEST_PLAN.md) for the full test plan and the status of
 scenarios not yet automated.
