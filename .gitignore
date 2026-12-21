@@ -6,3 +6,7 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+# Keep the action-plan folder but ignore generated plan files
+/.ai-outputs/*
+!/.ai-outputs/.gitkeep
