@@ -5,9 +5,8 @@ application, written with Playwright.
 
 ## Requirements
 
-- Node.js and npm
-- The Rolnopol application running and available at
-  `http://localhost:3000`
+- Node.js 22 or later and npm
+- The Rolnopol application running and available at the configured base URL
 
 ## Install and run tests
 
@@ -19,7 +18,12 @@ npm install
 npx playwright install firefox
 ```
 
-With the application running at `http://localhost:3000`, run the tests with:
+Copy `.env.example` to `.env` and set `BASE_URL` to the application's URL.
+The `.env` file is ignored by Git; do not put secrets in `.env.example`.
+An existing `BASE_URL` environment variable takes precedence over `.env`.
+`BASE_URL` must be set; the tests do not use a default URL.
+
+With the application running at the configured URL, run the tests with:
 
 ```bash
 npm test
