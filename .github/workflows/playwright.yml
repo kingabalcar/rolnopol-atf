@@ -17,6 +17,11 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
+    environment: dev
+    env:
+      BASE_URL: ${{ vars.BASE_URL }}
+      USER_EMAIL: ${{ secrets.USER_EMAIL }}
+      USER_PASSWORD: ${{ secrets.USER_PASSWORD }}
     services:
       rolnopol:
         image: jaktestowac/rolnopol:latest
@@ -51,7 +56,7 @@ jobs:
         run: npx playwright install-deps firefox
 
       - name: Wait for Rolnopol
-        run: curl --fail --retry 30 --retry-connrefused --retry-delay 2 --retry-max-time 60 http://localhost:3000
+        run: curl --fail --retry 30 --retry-connrefused --retry-delay 2 --retry-max-time 60 "$BASE_URL"
 
       - name: Run all tests
         run: npm test

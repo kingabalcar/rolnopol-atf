@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { LoginPage } from "../src/page-objects/LoginPage";
 import { RegistrationPage } from "../src/page-objects/RegistrationPage";
+import { createUser } from "../src/models/UserFactory";
 import { generateUniqueEmail } from "./helpers/test-data";
 
 const CREATE_USER_ACCOUNT = "Create Your User Account";
@@ -105,12 +106,15 @@ test.describe("User Registration", { tag: ["@auth", "@registration"] }, () => {
     // Arrange
     const registrationPage = new RegistrationPage(page);
     const loginPage = new LoginPage(page);
-    const email = generateUniqueEmail();
-    await registrationPage.register(email, PASSWORD);
+    const user = createUser({
+      email: generateUniqueEmail(),
+      password: PASSWORD,
+    });
+    await registrationPage.register(user.email, user.password);
     await registrationPage.waitForLoginRedirect();
 
     // Act
-    await loginPage.fillCredentials(email, PASSWORD);
+    await loginPage.fillCredentials(user.email, user.password);
     await loginPage.submit();
 
     // Assert

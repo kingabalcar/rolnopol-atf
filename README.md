@@ -5,9 +5,8 @@ application, written with Playwright.
 
 ## Requirements
 
-- Node.js and npm
-- The Rolnopol application running and available at
-  `http://localhost:3000`
+- Node.js 22 or later and npm
+- The Rolnopol application running and available at the configured base URL
 
 ## Install and run tests
 
@@ -19,7 +18,18 @@ npm install
 npx playwright install firefox
 ```
 
-With the application running at `http://localhost:3000`, run the tests with:
+Copy `.env.example` to `.env` and set `BASE_URL` to the application's URL.
+The `.env` file is ignored by Git; do not put secrets in `.env.example`.
+Existing environment variables take precedence over values in `.env`.
+`BASE_URL` must be set; the tests do not use a default URL.
+The profile login test requires `USER_EMAIL` and `USER_PASSWORD`
+environment variables. Required variables cannot be empty or contain only
+whitespace. They are checked in `src/config/env.ts`: `BASE_URL` when the
+Playwright configuration loads, and credentials when needed. Tests that
+provide their own credentials do not require the corresponding variables.
+The optional `CI` variable controls the CI reporter.
+
+With the application running at the configured URL, run the tests with:
 
 ```bash
 npm test
@@ -35,10 +45,10 @@ full test suite in GitHub Actions. The workflow starts
 
 The automated tests currently check basic content on the homepage, login,
 registration, documentation, and Swagger pages. They also cover registration
-with valid and invalid data, duplicate registration, and logging in after
-registration. This is only part of the planned coverage; for example, farm
-management, role-based access, and marketplace scenarios are not yet
-automated.
+with valid and invalid data, duplicate registration, logging in after
+registration, and the demo user's profile and logout flow. This is only part of
+the planned coverage; for example, farm management, role-based access, and
+marketplace scenarios are not yet automated.
 
 See [TEST_PLAN.md](TEST_PLAN.md) for the full test plan and the status of
 scenarios not yet automated.

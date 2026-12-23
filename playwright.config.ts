@@ -1,15 +1,16 @@
 import { defineConfig, devices } from "@playwright/test";
+import { env } from "./src/config/env";
 
 export default defineConfig({
   testDir: "./tests",
   timeout: 30000,
   expect: { timeout: 10000 },
   fullyParallel: false,
-  reporter: process.env.CI
+  reporter: env.CI
     ? [["github"], ["html", { open: "never" }]]
     : [["html", { open: "never" }]],
   use: {
-    baseURL: "http://localhost:3000",
+    baseURL: env.BASE_URL,
     trace: "on",
   },
   projects: [
