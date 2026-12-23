@@ -22,6 +22,8 @@ Copy `.env.example` to `.env` and set `BASE_URL` to the application's URL.
 The `.env` file is ignored by Git; do not put secrets in `.env.example`.
 An existing `BASE_URL` environment variable takes precedence over `.env`.
 `BASE_URL` must be set; the tests do not use a default URL.
+The profile login test requires `USER_EMAIL` and `USER_PASSWORD`
+environment variables.
 
 With the application running at the configured URL, run the tests with:
 

@@ -2,9 +2,7 @@ import { expect, test } from "@playwright/test";
 import { HomePage } from "../src/page-objects/HomePage";
 import { LoginPage } from "../src/page-objects/LoginPage";
 import { ProfilePage } from "../src/page-objects/ProfilePage";
-
-const EMAIL = "emptyuser@rolnopol.demo.pl";
-const PASSWORD = "demoPass123";
+import { createUser } from "../src/models/UserFactory";
 
 test.describe("User Profile", { tag: ["@auth"] }, () => {
   test("should log in, display profile sections, and log out", async ({
@@ -14,10 +12,11 @@ test.describe("User Profile", { tag: ["@auth"] }, () => {
     const homePage = new HomePage(page);
     const loginPage = new LoginPage(page);
     const profilePage = new ProfilePage(page);
+    const user = createUser();
 
     // Act
     await loginPage.goto();
-    await loginPage.fillCredentials(EMAIL, PASSWORD);
+    await loginPage.fillCredentials(user.email, user.password);
     await loginPage.submit();
     await expect.soft(page).toHaveURL(/\/profile\.html$/);
 
