@@ -20,10 +20,14 @@ npx playwright install firefox
 
 Copy `.env.example` to `.env` and set `BASE_URL` to the application's URL.
 The `.env` file is ignored by Git; do not put secrets in `.env.example`.
-An existing `BASE_URL` environment variable takes precedence over `.env`.
+Existing environment variables take precedence over values in `.env`.
 `BASE_URL` must be set; the tests do not use a default URL.
 The profile login test requires `USER_EMAIL` and `USER_PASSWORD`
-environment variables.
+environment variables. Required variables cannot be empty or contain only
+whitespace. They are checked in `src/config/env.ts`: `BASE_URL` when the
+Playwright configuration loads, and credentials when needed. Tests that
+provide their own credentials do not require the corresponding variables.
+The optional `CI` variable controls the CI reporter.
 
 With the application running at the configured URL, run the tests with:
 
