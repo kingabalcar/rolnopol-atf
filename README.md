@@ -29,6 +29,8 @@ or contain only whitespace. They are checked in `src/config/env.ts`: `BASE_URL`
 when the Playwright configuration loads, and the user details when needed.
 Tests that provide their own credentials do not require the corresponding
 variables. The optional `CI` variable controls the CI reporter.
+`createUser` requires an explicit, non-empty `displayName`. Email and password
+default to the configured account's credentials when not provided.
 
 In GitHub Actions, configure `USER_DISPLAY_NAME` as a secret in the `dev`
 environment.

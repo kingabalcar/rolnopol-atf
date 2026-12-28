@@ -12,8 +12,8 @@ test.describe("User Profile", { tag: ["@auth"] }, () => {
     // Arrange
     const homePage = new HomePage(page);
     const loginPage = new LoginPage(page);
-    const profilePage = new ProfilePage(page, env.USER_DISPLAY_NAME);
-    const user = createUser();
+    const user = createUser({ displayName: env.USER_DISPLAY_NAME });
+    const profilePage = new ProfilePage(page, user.displayName);
 
     // Act
     await loginPage.goto();
@@ -24,7 +24,7 @@ test.describe("User Profile", { tag: ["@auth"] }, () => {
     await expect.soft(profilePage.profileInformationHeading).toBeVisible();
     await expect.soft(profilePage.updateProfileHeading).toBeVisible();
     await expect.soft(profilePage.dangerZoneHeading).toBeVisible();
-    await expect.soft(profilePage.profileName).toHaveText(env.USER_DISPLAY_NAME);
+    await expect.soft(profilePage.profileName).toHaveText(user.displayName);
 
     await homePage.goto();
     await homePage.logoutButton.waitFor({ state: "visible" });
