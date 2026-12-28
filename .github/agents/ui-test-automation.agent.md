@@ -77,6 +77,8 @@ for approval or clarification.
 ### 5. Implement
 
 - Use Page Objects and stable locators such as role, label, and text.
+- Use Playwright soft assertions (`expect.soft`) when independent checks should
+  continue after a failure; use regular assertions for required preconditions.
 - Avoid sleeps and magic timeouts; record implementation progress in the plan.
 
 ### 6. Run tests
