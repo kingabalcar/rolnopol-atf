@@ -30,8 +30,8 @@ when the Playwright configuration loads, and the user details when needed.
 Tests that provide their own credentials do not require the corresponding
 variables. The optional `CI` variable controls the CI reporter.
 
-In GitHub Actions, configure `USER_DISPLAY_NAME` as an environment variable
-alongside `BASE_URL` in the `dev` environment.
+In GitHub Actions, configure `USER_DISPLAY_NAME` as a secret in the `dev`
+environment.
 
 With the application running at the configured URL, run the tests with:
 
