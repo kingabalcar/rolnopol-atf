@@ -22,12 +22,16 @@ Copy `.env.example` to `.env` and set `BASE_URL` to the application's URL.
 The `.env` file is ignored by Git; do not put secrets in `.env.example`.
 Existing environment variables take precedence over values in `.env`.
 `BASE_URL` must be set; the tests do not use a default URL.
-The profile login test requires `USER_EMAIL` and `USER_PASSWORD`
-environment variables. Required variables cannot be empty or contain only
-whitespace. They are checked in `src/config/env.ts`: `BASE_URL` when the
-Playwright configuration loads, and credentials when needed. Tests that
-provide their own credentials do not require the corresponding variables.
-The optional `CI` variable controls the CI reporter.
+The profile login test requires `USER_EMAIL`, `USER_PASSWORD`, and
+`USER_DISPLAY_NAME` environment variables. `USER_DISPLAY_NAME` must match the
+name shown on the logged-in user's profile. Required variables cannot be empty
+or contain only whitespace. They are checked in `src/config/env.ts`: `BASE_URL`
+when the Playwright configuration loads, and the user details when needed.
+Tests that provide their own credentials do not require the corresponding
+variables. The optional `CI` variable controls the CI reporter.
+
+In GitHub Actions, configure `USER_DISPLAY_NAME` as an environment variable
+alongside `BASE_URL` in the `dev` environment.
 
 With the application running at the configured URL, run the tests with:
 

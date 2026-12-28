@@ -6,17 +6,19 @@ export class ProfilePage extends BasePage {
   readonly profileInformationHeading: Locator;
   readonly updateProfileHeading: Locator;
   readonly dangerZoneHeading: Locator;
+  readonly profileName: Locator;
 
-  constructor(page: Page) {
+  constructor(page: Page, profileName: string) {
     super(page, PAGE_URLS.profile);
+    this.profileName = page.getByRole("heading", { name: profileName });
     this.profileInformationHeading = page.getByRole("heading", {
-      name: /profile information/i,
+      name: "Profile Information",
     });
     this.updateProfileHeading = page.getByRole("heading", {
-      name: /update profile/i,
+      name: "Update Profile",
     });
     this.dangerZoneHeading = page.getByRole("heading", {
-      name: /danger zone/i,
+      name: "Danger Zone",
     });
   }
 }
