@@ -12,7 +12,10 @@ function requiredEnv(
     | "BASE_URL"
     | "EMPTY_USER_EMAIL"
     | "EMPTY_USER_PASSWORD"
-    | "EMPTY_USER_DISPLAY_NAME",
+    | "EMPTY_USER_DISPLAY_NAME"
+    | "DEMO_USER_EMAIL"
+    | "DEMO_USER_PASSWORD"
+    | "DEMO_USER_DISPLAY_NAME",
 ): string {
   const value = process.env[name];
   if (!value || !value.trim()) {
@@ -33,6 +36,22 @@ export const env = {
   },
   get EMPTY_USER_DISPLAY_NAME(): string {
     return requiredEnv("EMPTY_USER_DISPLAY_NAME");
+  },
+  get DEMO_USER_EMAIL(): string {
+    return requiredEnv("DEMO_USER_EMAIL");
+  },
+  get DEMO_USER_PASSWORD(): string {
+    return requiredEnv("DEMO_USER_PASSWORD");
+  },
+  get DEMO_USER_DISPLAY_NAME(): string {
+    return requiredEnv("DEMO_USER_DISPLAY_NAME");
+  },
+  get DEMO_USER(): { email: string; password: string; displayName: string } {
+    return {
+      email: this.DEMO_USER_EMAIL,
+      password: this.DEMO_USER_PASSWORD,
+      displayName: this.DEMO_USER_DISPLAY_NAME,
+    };
   },
   get CI(): string | undefined {
     return process.env.CI;

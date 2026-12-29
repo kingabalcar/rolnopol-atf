@@ -27,13 +27,16 @@ The profile login test requires `EMPTY_USER_EMAIL`, `EMPTY_USER_PASSWORD`, and
 match the name shown on the logged-in user's profile. Required variables cannot
 be empty or contain only whitespace. They are checked in `src/config/env.ts`: `BASE_URL`
 when the Playwright configuration loads, and the user details when needed.
+The additional `DEMO_USER_EMAIL`, `DEMO_USER_PASSWORD`, and
+`DEMO_USER_DISPLAY_NAME` variables configure the demo farmer account.
 Tests that provide their own credentials do not require the corresponding
 variables. The optional `CI` variable controls the CI reporter.
-`createUser` requires an explicit, non-empty `displayName`. Email and password
+`buildTestUser` requires an explicit, non-empty `displayName`. Email and password
 default to the configured account's credentials when not provided.
 
-In GitHub Actions, configure the `EMPTY_USER_EMAIL`, `EMPTY_USER_PASSWORD`, and
-`EMPTY_USER_DISPLAY_NAME` secrets in the `dev` environment.
+In GitHub Actions, configure the `EMPTY_USER_EMAIL`, `EMPTY_USER_PASSWORD`,
+`EMPTY_USER_DISPLAY_NAME`, `DEMO_USER_EMAIL`, `DEMO_USER_PASSWORD`, and
+`DEMO_USER_DISPLAY_NAME` secrets in the `dev` environment.
 
 With the application running at the configured URL, run the tests with:
 
@@ -52,9 +55,9 @@ full test suite in GitHub Actions. The workflow starts
 The automated tests currently check basic content on the homepage, login,
 registration, documentation, and Swagger pages. They also cover registration
 with valid and invalid data, duplicate registration, logging in after
-registration, and the demo user's profile and logout flow. This is only part of
-the planned coverage; for example, farm management, role-based access, and
-marketplace scenarios are not yet automated.
+registration, demo-user login, and the empty user's profile and logout flow.
+This is only part of the planned coverage; for example, farm management,
+role-based access, and marketplace scenarios are not yet automated.
 
 See [TEST_PLAN.md](TEST_PLAN.md) for the full test plan and the status of
 scenarios not yet automated.
