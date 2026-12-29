@@ -9,15 +9,15 @@ export function createUser(
     throw new Error("Pass a non-empty displayName to createUser");
   }
 
-  const email = overrides.email ?? env.USER_EMAIL;
-  const password = overrides.password ?? env.USER_PASSWORD;
+  const email = overrides.email ?? env.EMPTY_USER_EMAIL;
+  const password = overrides.password ?? env.EMPTY_USER_PASSWORD;
 
   if (!email.trim()) {
-    throw new Error("Set USER_EMAIL or pass an email to createUser");
+    throw new Error("Set EMPTY_USER_EMAIL or pass an email to createUser");
   }
 
   if (!password.trim()) {
-    throw new Error("Set USER_PASSWORD or pass a password to createUser");
+    throw new Error("Set EMPTY_USER_PASSWORD or pass a password to createUser");
   }
 
   return { email, password, displayName };

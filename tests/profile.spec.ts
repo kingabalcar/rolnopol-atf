@@ -12,7 +12,7 @@ test.describe("User Profile", { tag: ["@auth"] }, () => {
     // Arrange
     const homePage = new HomePage(page);
     const loginPage = new LoginPage(page);
-    const user = createUser({ displayName: env.USER_DISPLAY_NAME });
+    const user = createUser({ displayName: env.EMPTY_USER_DISPLAY_NAME });
     const profilePage = new ProfilePage(page, user.displayName);
 
     // Act
