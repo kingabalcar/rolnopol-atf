@@ -15,8 +15,29 @@ export default defineConfig({
   },
   projects: [
     {
-      name: "firefox",
+      name: "smoke-tests",
+      testMatch: "**/*.smoke.spec.ts",
+      testIgnore: ["**/auth/**", "**/session/**"],
       use: { ...devices["Desktop Firefox"] },
+    },
+    {
+      name: "independent-tests",
+      testIgnore: ["**/*.smoke.spec.ts", "**/auth/**", "**/session/**"],
+      use: { ...devices["Desktop Firefox"] },
+    },
+    {
+      name: "setup",
+      testMatch: "**/auth/*.setup.ts",
+      use: { ...devices["Desktop Firefox"] },
+    },
+    {
+      name: "demo-user",
+      testMatch: "**/session/**/*.spec.ts",
+      dependencies: ["setup"],
+      use: {
+        ...devices["Desktop Firefox"],
+        storageState: "playwright/.auth/user.json",
+      },
     },
   ],
 });

@@ -15,6 +15,9 @@ test.
 - Use disposable test data. Restore or remove created data after testing.
 - Check feature-flagged scenarios only when the corresponding feature is
   enabled.
+- The `smoke-tests` project runs basic page checks without login. Registration
+  and empty-user tests run independently of the demo account. The `demo-user`
+  project uses the state created by the authentication setup project.
 
 ## Test cases
 
@@ -39,8 +42,8 @@ assignments whenever tests or supported tags change, and document new tags
 here before using them. Use `@registration` to select registration tests. The
 shared `@smoke` tag currently selects automated
 display checks for the homepage heading, login and registration subtitles,
-Docs header, and Swagger API Explorer link. The demo-user login and empty-user
-profile/logout flows and registration cases are also automated; the remaining
+Docs header, and Swagger API Explorer link. The demo-user login and authenticated
+profile, empty-user profile/logout flows, and registration cases are also automated; the remaining
 steps and scenarios in this plan are not yet automated.
 
 ## Completion criteria
