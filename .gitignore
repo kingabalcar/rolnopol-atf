@@ -9,6 +9,7 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+/verify-user.json
 
 # Keep the action-plan folder but ignore generated plan files
 /.ai-outputs/*

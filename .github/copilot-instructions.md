@@ -52,3 +52,10 @@ Whenever preparing a commit, state the proposed commit message and clearly say w
 # Coding Standards
 
 - Follow [`CODING_STANDARDS.md`](../CODING_STANDARDS.md) for Page Object and test-structure guidance.
+
+# Credential Handling
+
+- Never ever read, open, search, or inspect the contents of `.env`.
+- For AI credentials, use `#file:.env.a` ([`.env.a`](../.env.a)) only.
+- Never copy credential values into source code, documentation, chat responses, commit messages, or other tracked files.
+- `.env.a` is local-only and must remain excluded from Git.

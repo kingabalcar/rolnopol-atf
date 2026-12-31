@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { HomePage } from "../src/page-objects/HomePage";
 import { LoginPage } from "../src/page-objects/LoginPage";
 import { ProfilePage } from "../src/page-objects/ProfilePage";
-import { createUser } from "../src/models/UserFactory";
+import { buildTestUser } from "../src/models/UserFactory";
 import { env } from "../src/config/env";
 
 test.describe("User Profile", { tag: ["@auth"] }, () => {
@@ -12,7 +12,7 @@ test.describe("User Profile", { tag: ["@auth"] }, () => {
     // Arrange
     const homePage = new HomePage(page);
     const loginPage = new LoginPage(page);
-    const user = createUser({ displayName: env.USER_DISPLAY_NAME });
+    const user = buildTestUser({ displayName: env.EMPTY_USER_DISPLAY_NAME });
     const profilePage = new ProfilePage(page, user.displayName);
 
     // Act
